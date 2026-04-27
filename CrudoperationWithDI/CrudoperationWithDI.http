@@ -1,0 +1,6 @@
+@CrudoperationWithDI_HostAddress = http://localhost:5028
+
+GET {{CrudoperationWithDI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
