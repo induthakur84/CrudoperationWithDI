@@ -1,4 +1,6 @@
 using CrudoperationWithDI;
+using CrudoperationWithDI.Services;
+using CrudoperationWithDI.Services.IServices;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,7 +16,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 //need to register the repository with the dependency injection container
 
-//builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 // Add services to the container.
 

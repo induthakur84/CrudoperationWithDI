@@ -9,6 +9,10 @@ namespace CrudoperationWithDI.Services
     public class ProductService : IProductService
     {
         private readonly ApplicationDbContext _context;
+
+
+        //Constructor
+        //injection:
         public ProductService(ApplicationDbContext context)
         {
             _context = context;
@@ -16,27 +20,43 @@ namespace CrudoperationWithDI.Services
 
         public void Add(Product product)
         {
-            throw new NotImplementedException();
+            _context.Products.Add(product); 
+            _context.SaveChanges();
         }
 
         public void Delete(int id)
         {
-            throw new NotImplementedException();
+           var product = _context.Products.Find(id);
+            if (product != null)
+            {
+                _context.Products.Remove(product);
+                _context.SaveChanges();
+            }
         }
 
         public IEnumerable<Product> GetAll()
         {
-            throw new NotImplementedException();
+            return _context.Products.ToList();
         }
 
         public Product GetById(int id)
         {
-            throw new NotImplementedException();
+          var product = _context.Products.Find(id);
+            return product;
         }
+
+
 
         public void Update(Product product)
         {
-            throw new NotImplementedException();
+          var existingProduct = _context.Products.Find(product.Id);
+            if (existingProduct != null)
+            {
+                existingProduct.Name = product.Name;
+                existingProduct.Price = product.Price;
+                existingProduct.Description = product.Description;
+                _context.SaveChanges();
+            }
         }
     }
 }

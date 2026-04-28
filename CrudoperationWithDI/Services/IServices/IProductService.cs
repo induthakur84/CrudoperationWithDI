@@ -4,12 +4,11 @@ namespace CrudoperationWithDI.Services.IServices
 {
     public interface IProductService
     {
-      IEnumerable<Product> GetAll();
+        IEnumerable<Product> GetAll();
         Product GetById(int id);
         void Add(Product product);
         void Update(Product product);
         void Delete(int id);
-        //Product GetProductByname(string name);
     }
 }
 
@@ -21,6 +20,8 @@ namespace CrudoperationWithDI.Services.IServices
 // Open/Closed Principle (OCP):
 // this interface is open for extension but closed for. We can add new methods to the IProductService interface without modifying the existing code that uses it. This allows us to extend the functionality of our application without breaking existing code.
 
+
+//Interface Segrateion principle
 
 
 
